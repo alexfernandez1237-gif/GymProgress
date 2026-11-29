@@ -1,5 +1,7 @@
 # 💪 GymProgress
 
+### 👉 Abrir la app: **https://alexfernandez1237-gif.github.io/GymProgress/**
+
 **Tu entrenador de bolsillo.** App web para el gimnasio que funciona en **PC y celular**, se instala como una app nativa y anda **sin internet**.
 
 Analiza tu cuerpo (% de grasa, IMC, metabolismo, calorías y macros), te **recomienda un plan según tu objetivo**, te deja **crear rutinas propias**, **registrar cada serie** con temporizador de descanso y **documenta todo tu proceso**: récords, gráficos, medidas, fotos, diario, metas, logros y niveles.
