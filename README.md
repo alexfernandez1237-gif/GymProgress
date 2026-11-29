@@ -18,7 +18,7 @@ Analiza tu cuerpo (% de grasa, IMC, metabolismo, calorías y macros), te **recom
 | 🤖 **Recomendación** | Si elegís "Recomiéndame", decide tu objetivo por tu % de grasa; puntúa los planes por objetivo, equipamiento, nivel y días. |
 | 🗺️ **12 planes** | Full Body principiante, Express 2 días, Fuerza 5×5, Torso/Pierna, PPL 3 y 6 días, Split 5 días, Quema grasa, Glúteos & Piernas, En casa con mancuernas, Calistenia, Resistencia. Un clic crea todas las rutinas. |
 | 🛠️ **Rutinas personalizadas** | Crear, editar, reordenar, series/reps/descanso/notas, emoji y color, duplicar, compartir. |
-| 📚 **~100 ejercicios** | Con músculo, equipamiento y consejo de técnica. Podés crear los tuyos. |
+| 📚 **102 ejercicios** | Con **fotos reales** del movimiento, mapa corporal de músculos trabajados, técnica, gráfico de progreso y récords. Podés crear los tuyos. |
 | 🏋️ **Entrenamiento en vivo** | Registro de series (peso/reps, peso corporal, tiempo, cardio), "anterior" de la última vez, **sugerencia de sobrecarga progresiva**, tipos de serie (calentamiento, drop, fallo), cronómetro, **temporizador de descanso** con sonido y vibración, **detección de récords en vivo** con confeti, reemplazar/mover ejercicios, ánimo y RPE al terminar. Si cerrás la app, la sesión sigue guardada. |
 | 📈 **Progreso** | Entrenos/volumen/duración por semana, distribución muscular, series semanales por músculo vs. rango óptimo, días que entrenás, 1RM estimado por ejercicio, nivel de fuerza (principiante → élite), total powerlifting, gráficos de peso, % grasa, masa magra y medidas. |
 | ⚖️ **Cuerpo** | Registro de peso y 8 medidas, % de grasa automático, historial con variaciones, **fotos de progreso** y comparador antes/después. |
@@ -62,6 +62,10 @@ Luego abrí <http://localhost:8000>. (Abrir `index.html` con doble clic no funci
 - [`docs/MANUAL.md`](docs/MANUAL.md): guía de uso paso a paso.
 - [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md): cómo está hecha, fórmulas y modelo de datos.
 - [`CHANGELOG.md`](CHANGELOG.md): historial de versiones.
+
+## 📸 Créditos
+
+Las fotos de los ejercicios provienen de [Free Exercise DB](https://github.com/yuhonas/free-exercise-db), de dominio público (Unlicense). El mapa corporal, las ilustraciones animadas y los íconos son propios.
 
 ## ⚠️ Aviso
 

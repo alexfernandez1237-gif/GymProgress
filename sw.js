@@ -1,6 +1,6 @@
 // Service worker: permite usar GymProgress sin conexión.
 // Cambia VERSION en cada despliegue para que los usuarios reciban la actualización.
-const VERSION = 'gp-v1.0.0';
+const VERSION = 'gp-v1.2.0';
 const ASSETS = [
   "./",
   "./css/styles.css",
@@ -9,13 +9,17 @@ const ASSETS = [
   "./icons/icon-maskable-512.png",
   "./icons/icon.svg",
   "./index.html",
+  "./js/anatomy.js",
   "./js/app.js",
   "./js/calc.js",
   "./js/charts.js",
   "./js/data/exercises.js",
+  "./js/data/photos.js",
   "./js/data/plans.js",
   "./js/demo.js",
+  "./js/figure.js",
   "./js/game.js",
+  "./js/icons.js",
   "./js/photos.js",
   "./js/rest.js",
   "./js/store.js",

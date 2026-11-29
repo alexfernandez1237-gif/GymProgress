@@ -19,7 +19,7 @@ export const EQ_LABEL = { gym: 'Gimnasio', home: 'Casa (mancuernas)', bodyweight
 
 export const PLANS = [
   {
-    id: 'fb_principiante', n: 'Full Body Principiante', e: '🌟', color: '#69db7c',
+    id: 'fb_principiante', abbr: 'FB', n: 'Full Body Principiante', e: '🌟', color: '#69db7c',
     goals: ['health', 'muscle', 'recomp', 'lose'], level: 1, days: 3, eq: 'gym', weeks: 8,
     d: 'Todo el cuerpo 3 veces por semana. La mejor forma de empezar: aprendes la técnica de los básicos y progresas rápido.',
     prog: 'Cuando completes todas las series en el tope del rango de reps, sube 2,5 kg (tren superior) o 5 kg (tren inferior).',
@@ -31,7 +31,7 @@ export const PLANS = [
     ],
   },
   {
-    id: 'express_2', n: 'Express 2 días', e: '⚡', color: '#ffd43b',
+    id: 'express_2', abbr: 'EX', n: 'Express 2 días', e: '⚡', color: '#ffd43b',
     goals: ['health', 'recomp', 'lose'], level: 1, days: 2, eq: 'gym', weeks: 8,
     d: 'Para gente con poco tiempo: 2 sesiones de ~50 min que cubren todo el cuerpo con ejercicios compuestos.',
     prog: 'Sube peso cada vez que completes todas las reps con buena técnica.',
@@ -42,7 +42,7 @@ export const PLANS = [
     ],
   },
   {
-    id: 'fuerza_5x5', n: 'Fuerza 5×5', e: '🏋️', color: '#ff6b6b',
+    id: 'fuerza_5x5', abbr: '5×5', n: 'Fuerza 5×5', e: '🏋️', color: '#ff6b6b',
     goals: ['strength', 'muscle'], level: 1, days: 3, eq: 'gym', weeks: 12,
     d: 'Programa clásico de fuerza con barra: pocos ejercicios, mucho peso, progresión lineal cada sesión. Alterna A y B.',
     prog: 'Sube 2,5 kg cada sesión si completaste 5×5. Si fallas 3 veces seguidas, baja un 10% y vuelve a subir.',
@@ -53,7 +53,7 @@ export const PLANS = [
     ],
   },
   {
-    id: 'ul_4', n: 'Torso / Pierna 4 días', e: '🔁', color: '#4dabf7',
+    id: 'ul_4', abbr: 'T/P', n: 'Torso / Pierna 4 días', e: '🔁', color: '#4dabf7',
     goals: ['muscle', 'strength', 'recomp'], level: 2, days: 4, eq: 'gym', weeks: 10,
     d: 'Cada músculo 2 veces por semana combinando un día de fuerza y uno de hipertrofia. Equilibrio ideal para intermedios.',
     prog: 'Días de fuerza: +2,5 kg al lograr todas las reps. Días de hipertrofia: doble progresión (primero reps, luego peso).',
@@ -66,7 +66,7 @@ export const PLANS = [
     ],
   },
   {
-    id: 'ppl_3', n: 'Push / Pull / Legs 3 días', e: '🔺', color: '#da77f2',
+    id: 'ppl_3', abbr: 'PPL', n: 'Push / Pull / Legs 3 días', e: '🔺', color: '#da77f2',
     goals: ['muscle', 'recomp'], level: 2, days: 3, eq: 'gym', weeks: 10,
     d: 'Empuje, tirón y pierna una vez por semana con volumen alto por sesión.',
     prog: 'Doble progresión: llega al tope del rango en todas las series y sube el peso.',
@@ -78,7 +78,7 @@ export const PLANS = [
     ],
   },
   {
-    id: 'ppl_6', n: 'Push / Pull / Legs 6 días', e: '🔥', color: '#f06595',
+    id: 'ppl_6', abbr: 'PPL6', n: 'Push / Pull / Legs 6 días', e: '🔥', color: '#f06595',
     goals: ['muscle'], level: 3, days: 6, eq: 'gym', weeks: 12,
     d: 'El clásico de los avanzados: cada grupo dos veces por semana con mucho volumen. Exige buena recuperación, sueño y comida.',
     prog: 'Doble progresión + una semana de descarga (−40% volumen) cada 6-8 semanas.',
@@ -93,7 +93,7 @@ export const PLANS = [
     ],
   },
   {
-    id: 'split_5', n: 'Split clásico 5 días', e: '🏆', color: '#ffa94d',
+    id: 'split_5', abbr: 'SPL', n: 'Split clásico 5 días', e: '🏆', color: '#ffa94d',
     goals: ['muscle'], level: 3, days: 5, eq: 'gym', weeks: 10,
     d: 'Un grupo muscular por día, estilo culturismo de la vieja escuela. Mucho bombeo y volumen por músculo.',
     prog: 'Sube reps primero, luego peso. Usa técnicas de intensidad (drop sets) en la última serie.',
@@ -107,7 +107,7 @@ export const PLANS = [
     ],
   },
   {
-    id: 'quema_grasa', n: 'Quema Grasa Metabólico', e: '🔥', color: '#ff922b',
+    id: 'quema_grasa', abbr: 'QG', n: 'Quema Grasa Metabólico', e: '🔥', color: '#ff922b',
     goals: ['lose', 'endurance', 'recomp'], level: 1, days: 4, eq: 'gym', weeks: 8,
     d: 'Fuerza para conservar músculo + circuitos con poco descanso y cardio. Combínalo con un déficit calórico moderado.',
     prog: 'Reduce descansos 5-10 s cada semana o suma una ronda. Mantén los pesos de fuerza.',
@@ -120,7 +120,7 @@ export const PLANS = [
     ],
   },
   {
-    id: 'gluteos_piernas', n: 'Glúteos & Piernas', e: '🍑', color: '#ff8787',
+    id: 'gluteos_piernas', abbr: 'GP', n: 'Glúteos & Piernas', e: '🍑', color: '#ff8787',
     goals: ['muscle', 'recomp', 'lose'], level: 2, days: 4, eq: 'gym', weeks: 10,
     d: 'Énfasis en tren inferior y glúteos (3 días) con un día de torso para mantener el equilibrio.',
     prog: 'Hip thrust y sentadilla: +5 kg cuando completes todas las reps. Accesorios: doble progresión.',
@@ -133,7 +133,7 @@ export const PLANS = [
     ],
   },
   {
-    id: 'casa_mancuernas', n: 'En Casa con Mancuernas', e: '🏠', color: '#38d9a9',
+    id: 'casa_mancuernas', abbr: 'CASA', n: 'En Casa con Mancuernas', e: '🏠', color: '#38d9a9',
     goals: ['muscle', 'recomp', 'lose', 'health'], level: 1, days: 3, eq: 'home', weeks: 8,
     d: 'Solo necesitas un par de mancuernas (idealmente ajustables) y un banco o silla firme.',
     prog: 'Cuando superes el tope de reps, haz el movimiento más lento (4 s bajando) o sube de mancuerna.',
@@ -145,7 +145,7 @@ export const PLANS = [
     ],
   },
   {
-    id: 'calistenia', n: 'Calistenia / Sin equipo', e: '🤸', color: '#a9e34b',
+    id: 'calistenia', abbr: 'CAL', n: 'Calistenia / Sin equipo', e: '🤸', color: '#a9e34b',
     goals: ['health', 'recomp', 'lose', 'endurance', 'muscle'], level: 1, days: 3, eq: 'bodyweight', weeks: 8,
     d: 'Entrena en cualquier lugar solo con tu cuerpo. Una barra de dominadas suma muchísimo.',
     prog: 'Progresa en dificultad: flexiones inclinadas → normales → declinadas → diamante; sentadilla → búlgara → pistol.',
@@ -157,7 +157,7 @@ export const PLANS = [
     ],
   },
   {
-    id: 'resistencia', n: 'Resistencia & Cardio', e: '🏃', color: '#74c0fc',
+    id: 'resistencia', abbr: 'RES', n: 'Resistencia & Cardio', e: '🏃', color: '#74c0fc',
     goals: ['endurance', 'health', 'lose'], level: 1, days: 4, eq: 'gym', weeks: 8,
     d: 'Mejora tu capacidad cardiovascular con cardio estructurado y fuerza en circuito de bajo descanso.',
     prog: 'Aumenta la duración del cardio un 10% por semana, máximo.',

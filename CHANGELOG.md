@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.2.0] — 2026-11-29
+
+### Cambiado
+- **Fotos reales** de una persona haciendo cada ejercicio (101 de 102), alternando posición inicial y final para mostrar el movimiento. Fuente: [Free Exercise DB](https://github.com/yuhonas/free-exercise-db), dominio público (Unlicense).
+- Nueva ficha de ejercicio con pestañas **Resumen / Historial / Cómo hacerlo**: foto grande, músculos principales y secundarios, mapa corporal, gráfico con selector de métrica (1RM, peso máximo, volumen, reps) y récords personales.
+- Diseño más sobrio: tipografía Inter, tema claro por defecto, azul como color principal, íconos de línea en lugar de emojis.
+
+### Agregado
+- **Mapa corporal** (frente y espalda) con los músculos trabajados en rojo, en cada ejercicio, sesión y en Progreso (mapa de calor de 7/30/90 días).
+- Ilustraciones animadas propias como respaldo para ejercicios sin foto y ejercicios personalizados.
+
 ## [1.0.0] — 2026-11-29
 
 Primera versión.

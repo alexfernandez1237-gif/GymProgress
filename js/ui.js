@@ -166,7 +166,7 @@ export function ring(pct, size = 64, stroke = 7, label = '', color = 'var(--acce
 
 export const bar = (pct, color = 'var(--accent)') => `<div class="pbar"><div style="width:${Math.max(0, Math.min(100, pct))}%;background:${color}"></div></div>`;
 
-export const empty = (emoji, title, text = '', btn = '') => `<div class="empty"><div class="empty-emoji">${emoji}</div><h3>${title}</h3>${text ? `<p class="muted">${text}</p>` : ''}${btn}</div>`;
+export const empty = (emoji, title, text = '', btn = '') => `<div class="empty">${emoji ? `<div class="empty-emoji">${emoji}</div>` : ''}<h3>${title}</h3>${text ? `<p class="muted">${text}</p>` : ''}${btn}</div>`;
 
 // ---------- Registros y navegación (compartidos por las vistas) ----------
 export const forms = {};   // data-form="x"  -> fn(form, data)

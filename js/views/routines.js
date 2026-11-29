@@ -8,9 +8,10 @@ import { exBadge, muscleChip, unitFor } from './shared.js';
 import { pickExercises } from './exercises.js';
 import { nextPlanRoutine } from './plans.js';
 import { startWorkout } from './workout.js';
+import { exercisesMap } from './shared.js';
+import { icon } from '../icons.js';
 
-const EMOJIS = ['💪', '🦍', '🦵', '🍑', '🔥', '⚡', '🏋️', '🫸', '🫷', '🦅', '🥥', '🎯', '🚀', '🧱', '❤️‍🔥', '🤸', '🏃', '🌟', '👑', '🐉'];
-const COLORS = ['#c6ff3d', '#ff5d73', '#4dabf7', '#ffd43b', '#da77f2', '#38d9a9', '#ff922b', '#9775fa'];
+const COLORS = ['#4c8dff', '#ff5d73', '#38d9a9', '#ffd43b', '#da77f2', '#ff922b', '#9775fa', '#adb5bd'];
 
 function lastDone(rid) {
   const w = sortedWorkouts().find(x => x.routineId === rid);
@@ -22,14 +23,14 @@ function routineCard(r, { next = false } = {}) {
   const sets = r.exercises.reduce((a, e) => a + (+e.sets || 0), 0);
   const ld = lastDone(r.id);
   return `<div class="card routine-card ${next ? 'next' : ''}" style="--pc:${r.color || 'var(--accent)'}">
-    ${next ? '<span class="ribbon">👉 Te toca hoy</span>' : ''}
-    <div class="row gap"><div class="r-emoji">${r.emoji || '💪'}</div><div class="grow"><h3>${esc(r.name)}</h3>
+    ${next ? '<span class="ribbon">Te toca hoy</span>' : ''}
+    <div class="row gap"><div class="r-map">${exercisesMap(r.exercises.map(e => e.exId), { labels: false })}</div><div class="grow"><h3>${esc(r.name)}</h3>
       <div class="muted small">${r.exercises.length} ejercicios · ${sets} series · ~${Math.round(r.exercises.reduce((a, e) => a + (+e.sets || 0) * ((+e.rest || 60) + 40), 0) / 60)} min${ld ? ` · última: ${ld}` : ''}</div></div></div>
     <div class="chips">${muscles.slice(0, 5).map(muscleChip).join('')}</div>
     <div class="row gap mt">
-      <button class="btn primary grow" data-action="start-routine" data-id="${r.id}">▶ Empezar</button>
-      <a class="btn ghost" href="#/routine/${r.id}" title="Editar">✏️</a>
-      <button class="btn ghost" data-action="routine-menu" data-id="${r.id}" title="Más">⋯</button>
+      <button class="btn primary grow" data-action="start-routine" data-id="${r.id}">${icon('play')} Empezar</button>
+      <a class="btn ghost" href="#/routine/${r.id}" title="Editar">${icon('edit')}</a>
+      <button class="btn ghost" data-action="routine-menu" data-id="${r.id}" title="Más">${icon('more')}</button>
     </div>
   </div>`;
 }
@@ -43,28 +44,27 @@ export function renderList() {
   return {
     title: 'Entrenar',
     html: `
-      <div class="page-head row between wrap gap"><div><h1>🏋️ Entrenar</h1><p class="muted">Elegí una rutina o arrancá un entrenamiento libre.</p></div>
-        <div class="row gap wrap"><button class="btn ghost" data-action="start-empty">⚡ Entreno libre</button><button class="btn primary" data-action="new-routine">＋ Nueva rutina</button></div></div>
-      ${S.active ? `<div class="card glow row between wrap gap"><div><b>🔴 Tenés un entrenamiento en curso</b><div class="muted small">${esc(S.active.name)}</div></div><a class="btn primary" href="#/workout">Continuar →</a></div>` : ''}
+      <div class="page-head row between wrap gap"><div><h1>Entrenar</h1><p class="muted">Elegí una rutina o arrancá un entrenamiento libre.</p></div>
+        <div class="row gap wrap"><button class="btn ghost" data-action="start-empty">Entreno libre</button><button class="btn primary" data-action="new-routine">＋ Nueva rutina</button></div></div>
+      ${S.active ? `<div class="card glow row between wrap gap"><div><b>Tenés un entrenamiento en curso</b><div class="muted small">${esc(S.active.name)}</div></div><a class="btn primary" href="#/workout">Continuar →</a></div>` : ''}
       ${plan ? `
-        <div class="row between mt"><h2>${plan.e} ${esc(plan.n)}</h2><a class="small" href="#/plan/${plan.id}">Ver plan →</a></div>
+        <div class="row between mt"><h2>${esc(plan.n)}</h2><a class="small" href="#/plan/${plan.id}">Ver plan →</a></div>
         <div class="grid routines">${planR.map(r => routineCard(r, { next: next?.id === r.id })).join('')}</div>` : `
-        <div class="card cta"><div><h3>🗺️ ¿No sabés qué hacer?</h3><p class="muted">Elegí un plan recomendado según tu objetivo y se crean las rutinas automáticamente.</p></div><a class="btn primary" href="#/plans">Ver planes</a></div>`}
+        <div class="card cta"><div><h3>¿No sabés qué hacer?</h3><p class="muted">Elegí un plan recomendado según tu objetivo y se crean las rutinas automáticamente.</p></div><a class="btn primary" href="#/plans">Ver planes</a></div>`}
       <h2 class="mt">Mis rutinas</h2>
-      ${custom.length ? `<div class="grid routines">${custom.map(r => routineCard(r)).join('')}</div>` : empty('🛠️', 'Todavía no creaste rutinas propias', 'Armá tu rutina ideal con los ejercicios que quieras.', '<button class="btn primary" data-action="new-routine">＋ Crear rutina</button>')}`,
+      ${custom.length ? `<div class="grid routines">${custom.map(r => routineCard(r)).join('')}</div>` : empty('', 'Todavía no creaste rutinas propias', 'Armá tu rutina ideal con los ejercicios que quieras.', '<button class="btn primary" data-action="new-routine">＋ Crear rutina</button>')}`,
   };
 }
 
 export function renderEdit(id) {
   const r = S.routines.find(x => x.id === id);
-  if (!r) return empty('🤷', 'Rutina no encontrada', '', '<a class="btn" href="#/routines">Volver</a>');
+  if (!r) return empty('', 'Rutina no encontrada', '', '<a class="btn" href="#/routines">Volver</a>');
   return {
     title: 'Editar rutina',
     html: `
       <a class="back" href="#/routines">← Rutinas</a>
       <div class="card">
         <div class="row gap">
-          <button class="r-emoji big" data-action="pick-emoji" data-id="${r.id}" title="Cambiar emoji">${r.emoji || '💪'}</button>
           <input class="input title-input grow" value="${esc(r.name)}" data-input="routine-name" data-id="${r.id}" maxlength="40" placeholder="Nombre de la rutina">
         </div>
         <div class="row gap mt colors">${COLORS.map(c => `<button class="color-dot ${r.color === c ? 'on' : ''}" style="background:${c}" data-action="routine-color" data-id="${r.id}" data-c="${c}"></button>`).join('')}</div>
@@ -83,13 +83,13 @@ export function renderEdit(id) {
               <label class="field sm"><span>${unitFor(ex.kind) === 'reps' ? 'Reps' : unitFor(ex.kind) === 'seg' ? 'Segundos' : 'Minutos'}</span><input class="input" value="${esc(e.reps)}" placeholder="8-12" data-input="rx-field" data-k="reps" data-i="${i}" data-id="${r.id}"></label>
               <label class="field sm"><span>Descanso (s)</span><input class="input" type="number" inputmode="numeric" step="15" min="0" value="${e.rest}" data-input="rx-field" data-k="rest" data-i="${i}" data-id="${r.id}"></label>
             </div>
-            <input class="input sm mt" placeholder="📝 Nota (opcional)" value="${esc(e.note || '')}" data-input="rx-field" data-k="note" data-i="${i}" data-id="${r.id}">
+            <input class="input sm mt" placeholder="Nota (opcional)" value="${esc(e.note || '')}" data-input="rx-field" data-k="note" data-i="${i}" data-id="${r.id}">
           </div>`;
-        }).join('') || '<p class="muted center">Agregá ejercicios para armar tu rutina 👇</p>'}
+        }).join('') || '<p class="muted center">Agregá ejercicios para armar tu rutina </p>'}
       </div>
       <button class="btn ghost block mt" data-action="rx-add" data-id="${r.id}">＋ Agregar ejercicios</button>
       <div class="row gap mt">
-        <button class="btn primary grow" data-action="start-routine" data-id="${r.id}" ${r.exercises.length ? '' : 'disabled'}>▶ Empezar ahora</button>
+        <button class="btn primary grow" data-action="start-routine" data-id="${r.id}" ${r.exercises.length ? '' : 'disabled'}>${icon('play')} Empezar ahora</button>
         <a class="btn ghost" href="#/routines">✓ Listo</a>
       </div>`,
     mount() {
@@ -111,7 +111,7 @@ inputs['rx-field'] = (el, e) => {
 
 on({
   'new-routine': () => {
-    const r = { id: uid(), name: 'Mi rutina', emoji: EMOJIS[Math.floor(Math.random() * 8)], color: COLORS[Math.floor(Math.random() * COLORS.length)], exercises: [], createdAt: Date.now() };
+    const r = { id: uid(), name: 'Mi rutina', color: COLORS[Math.floor(Math.random() * COLORS.length)], exercises: [], createdAt: Date.now() };
     S.routines.push(r); save();
     pendingPick = r.id;
     go(`/routine/${r.id}`);
@@ -123,24 +123,20 @@ on({
     [list[i], list[j]] = [list[j], list[i]]; save(); refresh();
   },
   'routine-color': el => { R(el.dataset.id).color = el.dataset.c; save(); refresh(); },
-  'pick-emoji': async el => {
-    const v = await modal(`<h2>Elegí un emoji</h2><div class="emoji-grid">${EMOJIS.map(e => `<button class="emoji-b" data-action="modal-ok" data-value="${e}">${e}</button>`).join('')}</div>`);
-    if (v && v !== true) { R(el.dataset.id).emoji = v; save(); refresh(); }
-  },
   'start-routine': el => startWorkout(el.dataset.id),
   'start-empty': () => startWorkout(null),
   'routine-menu': async el => {
     const r = R(el.dataset.id);
-    const v = await modal(`<h2>${r.emoji} ${esc(r.name)}</h2><div class="list">
-      <button class="btn ghost block" data-action="modal-ok" data-value="edit">✏️ Editar</button>
-      <button class="btn ghost block" data-action="modal-ok" data-value="dup">📄 Duplicar</button>
-      <button class="btn ghost block" data-action="modal-ok" data-value="share">📤 Copiar como texto</button>
-      <button class="btn ghost block danger-t" data-action="modal-ok" data-value="del">🗑️ Eliminar</button></div>`);
+    const v = await modal(`<h2>${esc(r.name)}</h2><div class="list">
+      <button class="btn ghost block" data-action="modal-ok" data-value="edit">Editar</button>
+      <button class="btn ghost block" data-action="modal-ok" data-value="dup">Duplicar</button>
+      <button class="btn ghost block" data-action="modal-ok" data-value="share">Copiar como texto</button>
+      <button class="btn ghost block danger-t" data-action="modal-ok" data-value="del">Eliminar</button></div>`);
     if (v === 'edit') go(`/routine/${r.id}`);
     if (v === 'dup') { S.routines.push({ ...structuredClone(r), id: uid(), name: r.name + ' (copia)', planId: undefined, createdAt: Date.now() }); save(); toast('Rutina duplicada', 'ok'); refresh(); }
     if (v === 'share') {
-      const txt = `${r.emoji} ${r.name}\n` + r.exercises.map(e => `• ${getEx(e.exId).n}: ${e.sets}×${e.reps}`).join('\n');
-      try { await navigator.clipboard.writeText(txt); toast('Copiada al portapapeles 📋', 'ok'); } catch { toast('No se pudo copiar'); }
+      const txt = `${r.name}\n` + r.exercises.map(e => `• ${getEx(e.exId).n}: ${e.sets}×${e.reps}`).join('\n');
+      try { await navigator.clipboard.writeText(txt); toast('Copiada al portapapeles ', 'ok'); } catch { toast('No se pudo copiar'); }
     }
     if (v === 'del' && await confirmDlg('¿Eliminar rutina?', 'Tu historial de entrenamientos no se borra.', 'Eliminar', true)) {
       S.routines = S.routines.filter(x => x.id !== r.id);
@@ -158,6 +154,6 @@ function addToRoutine(id, ids) {
   }
   save();
   const ach = checkAchievements();
-  ach.forEach(a => toast(`🏆 Logro: <b>${a.n}</b> +${a.xp} XP`, 'gold'));
+  ach.forEach(a => toast(`Logro: <b>${a.n}</b> +${a.xp} XP`, 'gold'));
   refresh();
 }

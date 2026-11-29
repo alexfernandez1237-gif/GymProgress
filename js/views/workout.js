@@ -38,7 +38,7 @@ export async function startWorkout(routineId) {
   const r = routineId ? S.routines.find(x => x.id === routineId) : null;
   S.active = {
     id: uid(), routineId: r?.id || null, planId: r?.planId || null,
-    name: r ? r.name : 'Entrenamiento libre', emoji: r?.emoji || '⚡',
+    name: r ? r.name : 'Entrenamiento libre', emoji: r?.emoji || '',
     start: Date.now(), notes: '',
     exercises: r ? r.exercises.map(e => buildExercise(e.exId, e.sets, e.reps, e.rest)) : [],
   };
@@ -71,7 +71,7 @@ function setRow(e, ei, s, si, ex, last, best) {
     <span class="set-prev" data-action="wk-copy-prev" data-e="${ei}" data-s="${si}">${prev ? setLabel(ex.kind, prev) : '—'}</span>
     ${wInput ? `<input class="input set-in" type="number" inputmode="decimal" step="0.5" min="0" placeholder="${wPh}" value="${s.w}" data-input="wk-set" data-k="w" data-e="${ei}" data-s="${si}">` : '<span></span>'}
     <input class="input set-in" type="number" inputmode="numeric" min="0" placeholder="${rPh}" value="${s.r}" data-input="wk-set" data-k="r" data-e="${ei}" data-s="${si}">
-    <button class="set-check" data-action="wk-check" data-e="${ei}" data-s="${si}">${isPR ? '🏆' : '✓'}</button>
+    <button class="set-check" data-action="wk-check" data-e="${ei}" data-s="${si}">${isPR ? '' : '✓'}</button>
   </div>`;
 }
 
@@ -85,27 +85,27 @@ function exerciseCard(e, ei) {
   return `<div class="card wk-ex ${done === e.sets.length && done ? 'complete' : ''}" id="wk-ex-${ei}">
     <div class="row gap">
       ${exBadge(e.exId)}
-      <div class="grow"><a href="#/exercise/${e.exId}" class="ex-title">${esc(ex.n)}</a>
-        <div class="muted small">${MUSCLES[ex.m]?.n}${e.target ? ` · objetivo ${esc(e.target)} ${{ t: 's', c: 'min' }[ex.kind] || 'reps'}` : ''} · ⏱ ${e.rest}s${best.score ? ` · PR ${num(best.score)}${ex.kind === 'w' ? ' kg (1RM)' : ''}` : ''}</div>
+      <div class="grow"><a href="#" data-action="ex-demo" data-id="${e.exId}" class="ex-title">${esc(ex.n)}</a>
+        <div class="muted small">${MUSCLES[ex.m]?.n}${e.target ? ` · objetivo ${esc(e.target)} ${{ t: 's', c: 'min' }[ex.kind] || 'reps'}` : ''} · ${e.rest}s${best.score ? ` · PR ${num(best.score)}${ex.kind === 'w' ? ' kg (1RM)' : ''}` : ''}</div>
       </div>
       <span class="wk-count">${done}/${e.sets.length}</span>
       <button class="icon-btn" data-action="wk-ex-menu" data-e="${ei}">⋯</button>
     </div>
-    ${e.note ? `<div class="tip small">📝 ${esc(e.note)}</div>` : ''}
-    ${sug && !done ? `<div class="sugg">💡 ${esc(sug.msg)}</div>` : ''}
+    ${e.note ? `<div class="tip small">${esc(e.note)}</div>` : ''}
+    ${sug && !done ? `<div class="sugg">${esc(sug.msg)}</div>` : ''}
     <div class="set-head"><span>Serie</span><span>Anterior</span><span>${heads[0]}</span><span>${heads[1]}</span><span>✓</span></div>
     ${e.sets.map((s, si) => setRow(e, ei, s, si, ex, last, best)).join('')}
     <div class="row gap mt">
       <button class="btn ghost sm grow" data-action="wk-add-set" data-e="${ei}">＋ Serie</button>
       ${e.sets.length > 1 ? `<button class="btn ghost sm" data-action="wk-del-set" data-e="${ei}">− Serie</button>` : ''}
-      <button class="btn ghost sm" data-action="wk-rest" data-e="${ei}">⏱ Descanso</button>
+      <button class="btn ghost sm" data-action="wk-rest" data-e="${ei}">Descanso</button>
     </div>
   </div>`;
 }
 
 export function render() {
   const a = S.active;
-  if (!a) return empty('😴', 'No hay entrenamiento en curso', '¿Arrancamos uno?', '<a class="btn primary" href="#/routines">Ir a entrenar</a>');
+  if (!a) return empty('', 'No hay entrenamiento en curso', '¿Arrancamos uno?', '<a class="btn primary" href="#/routines">Ir a entrenar</a>');
   const st = liveStats();
   return {
     title: 'Entrenando',
@@ -123,12 +123,12 @@ export function render() {
         </div>
         <div class="pbar"><div id="wk-prog" style="width:${st.total ? (st.sets / st.total) * 100 : 0}%"></div></div>
       </div>
-      <div id="wk-list">${a.exercises.map(exerciseCard).join('') || empty('➕', 'Agregá tu primer ejercicio', '')}</div>
+      <div id="wk-list">${a.exercises.map(exerciseCard).join('') || empty('', 'Agregá tu primer ejercicio', '')}</div>
       <button class="btn ghost block mt" data-action="wk-add-ex">＋ Agregar ejercicio</button>
-      <label class="field mt"><span>📝 Notas del entrenamiento</span><textarea class="input" rows="2" data-input="wk-notes" placeholder="¿Cómo te sentiste? ¿Alguna molestia?">${esc(a.notes)}</textarea></label>
+      <label class="field mt"><span>Notas del entrenamiento</span><textarea class="input" rows="2" data-input="wk-notes" placeholder="¿Cómo te sentiste? ¿Alguna molestia?">${esc(a.notes)}</textarea></label>
       <div class="row gap mt wk-actions">
-        <button class="btn ghost danger-t" data-action="wk-cancel">🗑️ Descartar</button>
-        <button class="btn primary grow big-btn" data-action="wk-finish">🏁 Terminar entrenamiento</button>
+        <button class="btn ghost danger-t" data-action="wk-cancel">Descartar</button>
+        <button class="btn primary grow big-btn" data-action="wk-finish">Terminar entrenamiento</button>
       </div>`,
     mount() {
       if (pendingPick) { pendingPick = false; pickExercises({ title: '¿Qué vas a entrenar?', onPick: addExercises }); }
@@ -170,7 +170,7 @@ on({
       const best = bestsFor(e.exId);
       const had = !!lastSetsFor(e.exId, S.active.id);
       if (had && setScore(ex.kind, s) > best.score + 0.01 && s.t !== 'w') {
-        toast(`🏆 ¡Nuevo récord en <b>${esc(ex.n)}</b>! ${setLabel(ex.kind, s)}`, 'gold');
+        toast(`¡Nuevo récord en <b>${esc(ex.n)}</b>! ${setLabel(ex.kind, s)}`, 'gold');
         if (S.settings.sound) beep(1320, 0.12, 2);
         confetti(60);
       }
@@ -211,14 +211,14 @@ on({
   'wk-ex-menu': async el => {
     const ei = +el.dataset.e, e = S.active.exercises[ei], ex = getEx(e.exId);
     const v = await modal(`<h2>${esc(ex.n)}</h2>
-      <label class="field"><span>⏱ Descanso entre series (seg)</span><input class="input" type="number" step="15" min="0" value="${e.rest}" id="wk-rest-in"></label>
-      <label class="field"><span>📝 Nota</span><input class="input" value="${esc(e.note || '')}" id="wk-note-in"></label>
+      <label class="field"><span>Descanso entre series (seg)</span><input class="input" type="number" step="15" min="0" value="${e.rest}" id="wk-rest-in"></label>
+      <label class="field"><span>Nota</span><input class="input" value="${esc(e.note || '')}" id="wk-note-in"></label>
       <div class="list mt">
-        <button class="btn ghost block" data-action="modal-ok" data-value="save">💾 Guardar cambios</button>
-        <button class="btn ghost block" data-action="modal-ok" data-value="swap">🔄 Reemplazar ejercicio</button>
+        <button class="btn ghost block" data-action="modal-ok" data-value="save">Guardar cambios</button>
+        <button class="btn ghost block" data-action="modal-ok" data-value="swap">Reemplazar ejercicio</button>
         ${ei > 0 ? '<button class="btn ghost block" data-action="modal-ok" data-value="up">↑ Mover arriba</button>' : ''}
         ${ei < S.active.exercises.length - 1 ? '<button class="btn ghost block" data-action="modal-ok" data-value="down">↓ Mover abajo</button>' : ''}
-        <button class="btn ghost block danger-t" data-action="modal-ok" data-value="del">🗑️ Quitar del entrenamiento</button>
+        <button class="btn ghost block danger-t" data-action="modal-ok" data-value="del">Quitar del entrenamiento</button>
       </div>`, {
       onMount: m => m.addEventListener('input', () => {
         e.rest = +m.querySelector('#wk-rest-in').value || 0;
@@ -248,9 +248,9 @@ on({
     }
     const pending = st.total - st.sets;
     modal(`
-      <h2>🏁 ¡Buen trabajo!</h2>
+      <h2>¡Buen trabajo!</h2>
       <div class="wk-stats big"><div><b>${fmtDur(Date.now() - S.active.start)}</b><span>duración</span></div><div><b>${num(st.volume)}</b><span>kg</span></div><div><b>${st.sets}</b><span>series</span></div></div>
-      ${pending ? `<p class="muted small">⚠️ ${pending} series sin marcar no se guardarán.</p>` : ''}
+      ${pending ? `<p class="muted small">${pending} series sin marcar no se guardarán.</p>` : ''}
       <form data-form="wk-finish">
         <div class="field"><span>¿Cómo te sentiste?</span>
           <div class="opts mood">${['😫', '😕', '😐', '🙂', '🤩'].map((m, i) => `<label class="opt"><input type="radio" name="mood" value="${i + 1}" ${i === 3 ? 'checked' : ''}><div>${m}</div></label>`).join('')}</div></div>
@@ -258,7 +258,7 @@ on({
           <input type="range" name="rpe" min="1" max="10" value="7" oninput="document.getElementById('rpe-v').textContent=this.value"></div>
         <label class="field"><span>Notas</span><textarea class="input" name="notes" rows="2">${esc(S.active.notes)}</textarea></label>
         <label class="check"><input type="checkbox" name="updateRoutine" ${S.active.routineId ? '' : 'disabled'}> Actualizar la rutina con los cambios de hoy (ejercicios y series)</label>
-        <div class="row end gap mt"><button type="button" class="btn ghost" data-action="modal-close">Seguir entrenando</button><button class="btn primary">💾 Guardar</button></div>
+        <div class="row end gap mt"><button type="button" class="btn ghost" data-action="modal-close">Seguir entrenando</button><button class="btn primary">Guardar</button></div>
       </form>`);
   },
 });
@@ -293,10 +293,10 @@ forms['wk-finish'] = (f, d) => {
   confetti(160);
   go(`/session/${w.id}`);
   setTimeout(() => {
-    toast(`+${w.xp} XP ⚡`, 'ok');
-    if (w.prs.length) toast(`🏆 ${w.prs.length} récord${w.prs.length > 1 ? 's' : ''} personal${w.prs.length > 1 ? 'es' : ''}!`, 'gold');
-    if (lvlUp) { const li = levelInfo(); toast(`🎊 ¡Subiste a nivel ${lvlUp}! ${li.emoji} ${li.title}`, 'gold'); }
-    goalsDone.forEach(g => toast(`🎯 ¡Meta cumplida: ${esc(g.label)}!`, 'gold'));
-    ach.forEach(x => toast(`🏆 Logro: <b>${x.n}</b> +${x.xp} XP`, 'gold'));
+    toast(`+${w.xp} XP `, 'ok');
+    if (w.prs.length) toast(`${w.prs.length} récord${w.prs.length > 1 ? 's' : ''} personal${w.prs.length > 1 ? 'es' : ''}!`, 'gold');
+    if (lvlUp) { const li = levelInfo(); toast(`¡Subiste a nivel ${lvlUp}! ${li.title}`, 'gold'); }
+    goalsDone.forEach(g => toast(`¡Meta cumplida: ${esc(g.label)}!`, 'gold'));
+    ach.forEach(x => toast(`Logro: <b>${x.n}</b> +${x.xp} XP`, 'gold'));
   }, 400);
 };

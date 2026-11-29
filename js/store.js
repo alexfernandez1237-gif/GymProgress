@@ -19,7 +19,7 @@ function defaults() {
     water: {},         // 'YYYY-MM-DD' -> vasos
     journal: [],       // {id, date, text, mood}
     xp: 0,
-    settings: { theme: 'dark', accent: 'lime', restDefault: 90, autoRest: true, sound: true, vibrate: true, waterGoal: 8 },
+    settings: { theme: 'light', accent: 'blue', restDefault: 90, autoRest: true, sound: true, vibrate: true, waterGoal: 8 },
     createdAt: Date.now(),
   };
 }
@@ -30,7 +30,10 @@ function load() {
     if (raw) {
       const d = JSON.parse(raw);
       const base = defaults();
-      return { ...base, ...d, settings: { ...base.settings, ...(d.settings || {}) } };
+      const st = { ...base, ...d, settings: { ...base.settings, ...(d.settings || {}) } };
+      // v1.1: nuevo diseño sobrio, el acento por defecto pasa de lima a azul
+      if (!st.settings.v11) { if (st.settings.accent === 'lime') st.settings.accent = 'blue'; if (st.settings.theme === 'dark') st.settings.theme = 'light'; st.settings.v11 = true; }
+      return st;
     }
   } catch (e) { console.warn('No se pudo leer el estado', e); }
   return defaults();

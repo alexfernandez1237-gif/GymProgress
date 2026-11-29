@@ -4,6 +4,9 @@ import { $, actions, on, closeModal, toast, forms, inputs, nav, go } from './ui.
 import { restoreRest } from './rest.js';
 import { checkAchievements } from './game.js';
 import { applyTheme } from './theme.js';
+import { icon } from './icons.js';
+import { startAnimations } from './figure.js';
+import { getEx } from './data/exercises.js';
 
 import * as home from './views/home.js';
 import * as onboarding from './views/onboarding.js';
@@ -44,18 +47,18 @@ const ROUTES = [
 ];
 
 const NAV = [
-  { h: '/home', i: '🏠', n: 'Inicio', mobile: true },
-  { h: '/routines', i: '🏋️', n: 'Entrenar', mobile: true },
-  { h: '/plans', i: '🗺️', n: 'Planes' },
-  { h: '/progress', i: '📈', n: 'Progreso', mobile: true },
-  { h: '/body', i: '⚖️', n: 'Cuerpo' },
-  { h: '/history', i: '📅', n: 'Historial', mobile: true },
-  { h: '/exercises', i: '📚', n: 'Ejercicios' },
-  { h: '/goals', i: '🎯', n: 'Metas' },
-  { h: '/achievements', i: '🏆', n: 'Logros' },
-  { h: '/tools', i: '🧰', n: 'Herramientas' },
-  { h: '/settings', i: '⚙️', n: 'Ajustes' },
-  { h: '/more', i: '☰', n: 'Más', mobileOnly: true },
+  { h: '/home', i: 'home', n: 'Inicio', mobile: true },
+  { h: '/routines', i: 'dumbbell', n: 'Entrenar', mobile: true },
+  { h: '/plans', i: 'map', n: 'Planes' },
+  { h: '/progress', i: 'chart', n: 'Progreso', mobile: true },
+  { h: '/body', i: 'scale', n: 'Cuerpo' },
+  { h: '/history', i: 'calendar', n: 'Historial', mobile: true },
+  { h: '/exercises', i: 'book', n: 'Ejercicios' },
+  { h: '/goals', i: 'target', n: 'Metas' },
+  { h: '/achievements', i: 'trophy', n: 'Logros' },
+  { h: '/tools', i: 'tools', n: 'Herramientas' },
+  { h: '/settings', i: 'settings', n: 'Ajustes' },
+  { h: '/more', i: 'menu', n: 'Más', mobileOnly: true },
 ];
 
 let cleanup = null;
@@ -75,6 +78,7 @@ export function render() {
   view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter');
   document.title = (out.title ? out.title + ' · ' : '') + 'GymProgress';
   if (out.mount) cleanup = out.mount(view) || null;
+  startAnimations(view, getEx);
   renderNav(path);
   window.scrollTo(0, 0);
 }
@@ -88,12 +92,12 @@ function renderNav(path) {
   const show = S.profile && path !== '/onboarding';
   document.body.classList.toggle('no-nav', !show);
   $('#nav').innerHTML = show ? `
-    <a class="brand" href="#/home"><span class="logo">GP</span><span>Gym<b>Progress</b></span></a>
-    ${NAV.map(n => `<a href="#${n.h}" class="nav-i ${cur === n.h ? 'active' : ''} ${n.mobile ? 'm' : ''} ${n.mobileOnly ? 'mo' : ''}"><span class="ni">${n.i}</span><span class="nl">${n.n}</span></a>`).join('')}
+    <a class="brand" href="#/home"><span class="logo">${icon('dumbbell')}</span><span>Gym<b>Progress</b></span></a>
+    ${NAV.map(n => `<a href="#${n.h}" class="nav-i ${cur === n.h ? 'active' : ''} ${n.mobile ? 'm' : ''} ${n.mobileOnly ? 'mo' : ''}"><span class="ni">${icon(n.i)}</span><span class="nl">${n.n}</span></a>`).join('')}
   ` : '';
   const bar = $('#active-bar');
   if (S.active && path !== '/workout') {
-    bar.innerHTML = `<a href="#/workout" class="active-bar-in"><span class="pulse"></span> Entrenamiento en curso: <b>${S.active.name}</b><span class="ab-go">Volver →</span></a>`;
+    bar.innerHTML = `<a href="#/workout" class="active-bar-in"><span class="pulse"></span> En curso: <b>${S.active.name}</b><span class="ab-go">Volver ${icon('arrowRight')}</span></a>`;
     bar.classList.add('show');
   } else bar.classList.remove('show');
 }

@@ -8,7 +8,7 @@ import { loadDemo } from '../demo.js';
 import { checkGoals } from './goals.js';
 import { checkAchievements } from '../game.js';
 
-const ACCENTS = { lime: '#c6ff3d', fire: '#ff6b35', ocean: '#3dd6ff', violet: '#b07bff', pink: '#ff4fa3', gold: '#ffc83d' };
+const ACCENTS = { blue: '#4c8dff', lime: '#c6ff3d', fire: '#ff6b35', ocean: '#22b8cf', violet: '#b07bff', pink: '#ff4fa3', gold: '#f2b705' };
 
 export function render() {
   const st = S.settings;
@@ -18,40 +18,40 @@ export function render() {
   return {
     title: 'Ajustes',
     html: `
-      <div class="page-head"><h1>⚙️ Ajustes</h1></div>
-      ${S.profile ? `<div class="card row between wrap gap"><div><b>👤 ${esc(S.profile.name)}</b><div class="muted small">${S.profile.age} años · ${S.profile.height} cm · ${S.profile.weight} kg</div></div><button class="btn ghost" data-action="edit-profile">✏️ Editar perfil y objetivo</button></div>` : ''}
-      <div class="card"><h3>🎨 Apariencia</h3>
-        <div class="field"><span>Tema</span><div class="seg-ctl">${[['dark', '🌙 Oscuro'], ['light', '☀️ Claro'], ['auto', '🖥️ Auto']].map(([k, n]) => `<button class="${st.theme === k ? 'on' : ''}" data-action="set-theme" data-v="${k}">${n}</button>`).join('')}</div></div>
+      <div class="page-head"><h1>Ajustes</h1></div>
+      ${S.profile ? `<div class="card row between wrap gap"><div><b>${esc(S.profile.name)}</b><div class="muted small">${S.profile.age} años · ${S.profile.height} cm · ${S.profile.weight} kg</div></div><button class="btn ghost" data-action="edit-profile">Editar perfil y objetivo</button></div>` : ''}
+      <div class="card"><h3>Apariencia</h3>
+        <div class="field"><span>Tema</span><div class="seg-ctl">${[['dark', 'Oscuro'], ['light', 'Claro'], ['auto', 'Auto']].map(([k, n]) => `<button class="${st.theme === k ? 'on' : ''}" data-action="set-theme" data-v="${k}">${n}</button>`).join('')}</div></div>
         <div class="field"><span>Color de acento</span><div class="row gap colors">${Object.entries(ACCENTS).map(([k, c]) => `<button class="color-dot ${st.accent === k ? 'on' : ''}" style="background:${c}" data-action="set-accent" data-v="${k}" title="${k}"></button>`).join('')}</div></div>
       </div>
-      <div class="card"><h3>🏋️ Entrenamiento</h3>
+      <div class="card"><h3>Entrenamiento</h3>
         ${sw('autoRest', 'Iniciar descanso automáticamente', 'Al marcar una serie como hecha')}
         ${sw('sound', 'Sonidos', 'Aviso al terminar el descanso y récords')}
         ${sw('vibrate', 'Vibración', 'En celulares compatibles')}
         <label class="switch-row"><div><b>Descanso por defecto</b><div class="muted xs">segundos</div></div><input class="input sm w80" type="number" step="15" min="15" value="${st.restDefault}" data-input="set-num" data-k="restDefault"></label>
         <label class="switch-row"><div><b>Meta diaria de agua</b><div class="muted xs">vasos de 250 ml</div></div><input class="input sm w80" type="number" min="1" max="30" value="${st.waterGoal}" data-input="set-num" data-k="waterGoal"></label>
       </div>
-      <div class="card"><h3>📲 Instalar la app</h3>
+      <div class="card"><h3>Instalar la app</h3>
         <p class="muted small">Instalala en tu celular o PC para usarla como una app nativa, a pantalla completa y sin conexión.</p>
-        <button class="btn primary" data-action="install">📲 Instalar GymProgress</button>
+        <button class="btn primary" data-action="install">Instalar GymProgress</button>
       </div>
-      <div class="card"><h3>💾 Tus datos</h3>
+      <div class="card"><h3>Tus datos</h3>
         <p class="muted small">Todo se guarda en este dispositivo (${(used / 1024).toFixed(0)} KB). Para usarlo en otro dispositivo, exportá un respaldo y abrilo allá con "Importar".</p>
         <div class="row gap wrap">
           <button class="btn primary" data-action="export-json">⬇️ Exportar respaldo</button>
-          <label class="btn ghost">⬆️ Importar respaldo<input type="file" accept=".json,application/json" data-input="import-json" hidden></label>
-          <button class="btn ghost" data-action="export-csv">📊 Exportar series (CSV / Excel)</button>
+          <label class="btn ghost">Importar respaldo<input type="file" accept=".json,application/json" data-input="import-json" hidden></label>
+          <button class="btn ghost" data-action="export-csv">Exportar series (CSV / Excel)</button>
         </div>
         <label class="check small mt"><input type="checkbox" id="exp-photos"> Incluir fotos de progreso en el respaldo</label>
       </div>
-      <div class="card"><h3>🧪 Probar la app</h3>
+      <div class="card"><h3>Probar la app</h3>
         <p class="muted small">Cargá 3 meses de datos de ejemplo para ver cómo se ven los gráficos y el progreso. <b>Reemplaza tus datos actuales.</b></p>
-        <button class="btn ghost" data-action="demo">🧪 Cargar datos de demostración</button>
+        <button class="btn ghost" data-action="demo">Cargar datos de demostración</button>
       </div>
-      <div class="card danger-zone"><h3>⚠️ Zona peligrosa</h3>
-        <button class="btn danger" data-action="reset-all">🗑️ Borrar todos los datos</button>
+      <div class="card danger-zone"><h3>Zona peligrosa</h3>
+        <button class="btn danger" data-action="reset-all">Borrar todos los datos</button>
       </div>
-      <p class="center muted xs">GymProgress v1.0 · Hecho con 💪 · Los cálculos son estimaciones y no reemplazan el consejo de un profesional de la salud.</p>`,
+      <p class="center muted xs">GymProgress v1.2 · Fotos de ejercicios: Free Exercise DB (dominio público) · Hecho con · Los cálculos son estimaciones y no reemplazan el consejo de un profesional de la salud.</p>`,
   };
 }
 
@@ -77,9 +77,9 @@ inputs['import-json'] = async el => {
     replaceState(st);
     if (data.photos?.length) { await clearPhotos(); for (const p of data.photos) await putPhoto(p); }
     applyTheme();
-    toast('✅ Respaldo importado', 'ok');
+    toast('Respaldo importado', 'ok');
     go('/home');
-  } catch (e) { toast('❌ Archivo inválido: ' + esc(e.message), 'bad'); }
+  } catch (e) { toast('Archivo inválido: ' + esc(e.message), 'bad'); }
   el.value = '';
 };
 
@@ -109,7 +109,7 @@ on({
     checkGoals();
     checkAchievements();
     applyTheme();
-    toast('🧪 Datos de demostración cargados', 'ok');
+    toast('Datos de demostración cargados', 'ok');
     go('/home');
   },
   'reset-all': async () => {

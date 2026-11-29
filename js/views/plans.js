@@ -6,6 +6,7 @@ import { getEx } from '../data/exercises.js';
 import { analyze, recommendPlans } from '../calc.js';
 import { checkAchievements } from '../game.js';
 import { planCard, exBadge, muscleChip } from './shared.js';
+import { exercisesMap } from './shared.js';
 
 let filter = { goal: '', eq: '', level: '' };
 
@@ -18,9 +19,9 @@ export function renderList() {
   return {
     title: 'Planes',
     html: `
-      <div class="page-head"><h1>🗺️ Planes de entrenamiento</h1><p class="muted">Programas armados por objetivo. Adoptá uno y se crean tus rutinas automáticamente.</p></div>
+      <div class="page-head"><h1>Planes de entrenamiento</h1><p class="muted">Programas armados por objetivo. Adoptá uno y se crean tus rutinas automáticamente.</p></div>
       <div class="card glow">
-        <div class="eyebrow">Recomendados para vos · ${GOALS[a.goal].e} ${GOALS[a.goal].n}${a.bf != null ? ` · ${a.bf}% grasa` : ''}</div>
+        <div class="eyebrow">Recomendados para vos · ${GOALS[a.goal].n}${a.bf != null ? ` · ${a.bf}% grasa` : ''}</div>
         <div class="grid plans mt">${top.map((r, i) => planCard(r.plan, { why: r.why, rank: i + 1, active: S.activePlan?.planId === r.plan.id })).join('')}</div>
       </div>
       <h2 class="mt">Todos los planes</h2>
@@ -41,30 +42,30 @@ export function renderDetail(id) {
     html: `
       <a class="back" href="#/plans">← Planes</a>
       <div class="card hero-plan" style="--pc:${p.color}">
-        <div class="plan-emoji xl">${p.e}</div>
+        <div class="hero-plan-map">${exercisesMap(p.routines.flatMap(r => r.ex.map(e => e[0])))}</div>
         <h1>${esc(p.n)}</h1>
         <p>${esc(p.d)}</p>
         <div class="chips">
-          <span class="chip">📆 ${p.days} días/semana</span>
-          <span class="chip">${'⭐'.repeat(p.level)} ${LEVELS[p.level]}</span>
+          <span class="chip">${p.days} días/semana</span>
+          <span class="chip">${''.repeat(p.level)} ${LEVELS[p.level]}</span>
           <span class="chip">${EQ_LABEL[p.eq]}</span>
-          <span class="chip">⏳ ${p.weeks} semanas</span>
-          <span class="chip">🔢 ${totalSets} series/semana</span>
+          <span class="chip">${p.weeks} semanas</span>
+          <span class="chip">${totalSets} series/semana</span>
         </div>
-        <div class="chips">${p.goals.map(g => `<span class="chip soft">${GOALS[g].e} ${GOALS[g].n}</span>`).join('')}</div>
+        <div class="chips">${p.goals.map(g => `<span class="chip soft">${GOALS[g].n}</span>`).join('')}</div>
         <div class="row gap mt wrap">
-          ${active ? `<span class="btn ok">✅ Plan activo</span><button class="btn ghost" data-action="drop-plan">Dejar plan</button>` : `<button class="btn primary big-btn" data-action="adopt-plan" data-id="${p.id}">🚀 Empezar este plan</button>`}
+          ${active ? `<span class="btn ok">Plan activo</span><button class="btn ghost" data-action="drop-plan">Dejar plan</button>` : `<button class="btn primary big-btn" data-action="adopt-plan" data-id="${p.id}">Empezar este plan</button>`}
         </div>
       </div>
       <div class="grid two">
-        <div class="card"><h3>📈 Progresión</h3><p class="muted">${esc(p.prog)}</p></div>
-        <div class="card"><h3>❤️ Cardio</h3><p class="muted">${esc(p.cardio)}</p></div>
+        <div class="card"><h3>Progresión</h3><p class="muted">${esc(p.prog)}</p></div>
+        <div class="card"><h3>Cardio</h3><p class="muted">${esc(p.cardio)}</p></div>
       </div>
       <h2 class="mt">Rutinas del plan</h2>
       <div class="grid two">
         ${p.routines.map((r, i) => `
           <div class="card">
-            <div class="row between"><h3>${r.e} Día ${i + 1}: ${esc(r.n)}</h3><span class="muted small">${r.ex.length} ejercicios</span></div>
+            <div class="row between"><h3>Día ${i + 1} · ${esc(r.n)}</h3><span class="muted small">${r.ex.length} ejercicios</span></div>
             <div class="ex-list">
               ${r.ex.map(([exId, sets, reps, rest]) => { const ex = getEx(exId); return `
                 <a class="ex-row" href="#/exercise/${exId}">${exBadge(exId)}<div class="grow"><b>${esc(ex.n)}</b><div class="muted small">${sets} × ${reps} ${ex.kind === 't' ? 's' : ex.kind === 'c' ? 'min' : 'reps'}${rest ? ` · descanso ${rest}s` : ''}</div></div></a>`; }).join('')}
@@ -95,8 +96,8 @@ export async function adoptPlan(id) {
   S.activePlan = { planId: id, startedAt: Date.now(), next: 0, routineIds: ids };
   save(true);
   const ach = checkAchievements();
-  toast(`🚀 ¡Plan <b>${esc(p.n)}</b> activado! Tus rutinas están listas.`, 'ok');
-  ach.forEach(a => toast(`🏆 Logro: <b>${a.n}</b> +${a.xp} XP`, 'gold'));
+  toast(`¡Plan <b>${esc(p.n)}</b> activado! Tus rutinas están listas.`, 'ok');
+  ach.forEach(a => toast(`Logro: <b>${a.n}</b> +${a.xp} XP`, 'gold'));
   go('/routines');
 }
 
