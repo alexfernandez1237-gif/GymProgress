@@ -34,15 +34,15 @@ export function render() {
       <div class="page-head"><h1>Herramientas</h1></div>
       <div class="grid two">
         <div class="card"><h3>Calculadora de 1RM</h3>
-          <div class="grid two"><label class="field sm"><span>Peso (kg)</span><input class="input" type="number" inputmode="decimal" id="rm-w" value="80" data-input="tool-rm"></label>
+          <div class="grid two"><label class="field sm"><span>Peso (kg)</span><input class="input" type="text" inputmode="decimal" id="rm-w" value="80" data-input="tool-rm"></label>
           <label class="field sm"><span>Repeticiones</span><input class="input" type="number" inputmode="numeric" id="rm-r" value="8" data-input="tool-rm"></label></div>
           <div id="rm-out">${rmHTML(80, 8)}</div></div>
         <div class="card"><h3>Calculadora de discos</h3>
-          <div class="grid two"><label class="field sm"><span>Peso total (kg)</span><input class="input" type="number" inputmode="decimal" step="2.5" id="pl-t" value="100" data-input="tool-pl"></label>
+          <div class="grid two"><label class="field sm"><span>Peso total (kg)</span><input class="input" type="text" inputmode="decimal" id="pl-t" value="100" data-input="tool-pl"></label>
           <label class="field sm"><span>Barra</span><select class="input" id="pl-b" data-input="tool-pl"><option value="20">20 kg (olímpica)</option><option value="15">15 kg (mujer)</option><option value="10">10 kg (corta)</option></select></label></div>
           <div id="pl-out">${platesHTML(100, 20)}</div></div>
         <div class="card"><h3>Calentamiento progresivo</h3>
-          <label class="field sm"><span>Peso de trabajo (kg)</span><input class="input" type="number" inputmode="decimal" id="wu-t" value="100" data-input="tool-wu"></label>
+          <label class="field sm"><span>Peso de trabajo (kg)</span><input class="input" type="text" inputmode="decimal" id="wu-t" value="100" data-input="tool-wu"></label>
           <div id="wu-out">${warmHTML(100, 20)}</div></div>
         <div class="card"><h3>Temporizador de intervalos (Tabata / HIIT)</h3>
           <div class="grid three"><label class="field sm"><span>Trabajo (s)</span><input class="input" type="number" id="it-w" value="20"></label>

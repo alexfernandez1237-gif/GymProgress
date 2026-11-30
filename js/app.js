@@ -121,6 +121,20 @@ document.addEventListener('submit', e => {
   if (fn) fn(f, data);
   else if (f.dataset.form === 'prompt') closeModal(data.v);
 });
+// Campos decimales (peso, medidas): aceptan coma o punto, hasta 2 decimales (ej. 75,65 → 75.65)
+document.addEventListener('input', e => {
+  const el = e.target;
+  if (!(el instanceof HTMLInputElement) || el.inputMode !== 'decimal') return;
+  let v = el.value.replace(/,/g, '.').replace(/[^0-9.]/g, '');
+  const i = v.indexOf('.');
+  if (i >= 0) v = v.slice(0, i + 1) + v.slice(i + 1).replace(/\./g, '').slice(0, 2);
+  if (v !== el.value) {
+    const pos = Math.max(0, (el.selectionStart ?? v.length) - (el.value.length - v.length));
+    el.value = v;
+    try { el.setSelectionRange(pos, pos); } catch (err) { /* */ }
+  }
+}, true);
+
 for (const ev of ['input', 'change']) {
   document.addEventListener(ev, e => {
     const el = e.target.closest('[data-input]');

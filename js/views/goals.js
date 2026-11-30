@@ -79,7 +79,7 @@ on({
       <form data-form="goal">
         <label class="field"><span>Tipo</span><select class="input" name="type" data-input="goal-type">${Object.entries(TYPES).map(([k, t]) => `<option value="${k}">${t.n}</option>`).join('')}</select></label>
         <label class="field hidden" id="goal-ex"><span>Ejercicio</span><select class="input" name="exId">${lifts.map(e => `<option value="${e.id}" ${e.id === 'press_banca' ? 'selected' : ''}>${esc(e.n)}</option>`).join('')}</select></label>
-        <label class="field"><span>Valor objetivo</span><input class="input" type="number" step="0.1" name="target" required inputmode="decimal"></label>
+        <label class="field"><span>Valor objetivo</span><input class="input" type="text" inputmode="decimal" name="target" required></label>
         <label class="field"><span>Fecha límite (opcional)</span><input class="input" type="date" name="deadline"></label>
         <div class="row end gap"><button type="button" class="btn ghost" data-action="modal-close">Cancelar</button><button class="btn primary">Crear meta</button></div>
       </form>`);

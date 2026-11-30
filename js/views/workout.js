@@ -69,7 +69,7 @@ function setRow(e, ei, s, si, ex, last, best) {
   return `<div class="set-row ${s.done ? 'done' : ''} t-${s.t}" data-e="${ei}" data-s="${si}">
     <button class="set-n" data-action="wk-type" data-e="${ei}" data-s="${si}" title="${TYPE_N[s.t]}">${TYPES[s.t] || si + 1}</button>
     <span class="set-prev" data-action="wk-copy-prev" data-e="${ei}" data-s="${si}">${prev ? setLabel(ex.kind, prev) : '—'}</span>
-    ${wInput ? `<input class="input set-in" type="number" inputmode="decimal" step="0.5" min="0" placeholder="${wPh}" value="${s.w}" data-input="wk-set" data-k="w" data-e="${ei}" data-s="${si}">` : '<span></span>'}
+    ${wInput ? `<input class="input set-in" type="text" inputmode="decimal" autocomplete="off" placeholder="${wPh}" value="${s.w}" data-input="wk-set" data-k="w" data-e="${ei}" data-s="${si}">` : '<span></span>'}
     <input class="input set-in" type="number" inputmode="numeric" min="0" placeholder="${rPh}" value="${s.r}" data-input="wk-set" data-k="r" data-e="${ei}" data-s="${si}">
     <button class="set-check" data-action="wk-check" data-e="${ei}" data-s="${si}">${isPR ? '' : '✓'}</button>
   </div>`;
@@ -149,7 +149,7 @@ const SET = el => S.active.exercises[+el.dataset.e].sets[+el.dataset.s];
 
 inputs['wk-name'] = el => { S.active.name = el.value; save(); };
 inputs['wk-notes'] = el => { S.active.notes = el.value; save(); };
-inputs['wk-set'] = el => { SET(el)[el.dataset.k] = el.value === '' ? '' : +el.value; save(); updateHeader(); };
+inputs['wk-set'] = el => { const v = parseFloat(el.value); SET(el)[el.dataset.k] = el.value === '' || isNaN(v) ? '' : Math.round(v * 100) / 100; save(); updateHeader(); };
 
 function rerenderEx(ei) {
   const card = $(`#wk-ex-${ei}`);

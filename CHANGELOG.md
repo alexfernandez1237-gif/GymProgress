@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.1] — 2026-11-30
+
+### Corregido
+- Los campos de peso y medidas aceptan decimales con **coma o punto** (ej. 75,65 kg), hasta 2 decimales. Antes el peso del entrenamiento subía de a 0,5 kg y la coma no se aceptaba en algunos celulares.
+- Los pesos se muestran con hasta 2 decimales.
+
 ## [1.2.0] — 2026-11-29
 
 ### Cambiado

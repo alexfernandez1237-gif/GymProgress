@@ -9,7 +9,7 @@ export const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;'
 export const actions = {};
 export const on = (map) => Object.assign(actions, map);
 
-const nf = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 1 });
+const nf = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 2 });
 export const num = n => nf.format(+n || 0);
 export const kg = n => `${num(n)} kg`;
 export function bigKg(n) {

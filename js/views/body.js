@@ -26,8 +26,8 @@ export function render() {
         <h3>Nuevo registro</h3>
         <div class="grid four">
           <label class="field sm"><span>Fecha</span><input class="input" type="date" name="date" value="${today}" max="${today}"></label>
-          ${FIELDS.map(([k, n, u]) => `<label class="field sm"><span>${n} (${u})</span><input class="input" type="number" inputmode="decimal" step="0.1" name="${k}" placeholder="${last[k] ?? ''}" ${k === 'weight' ? 'required' : ''}></label>`).join('')}
-          <label class="field sm"><span>% grasa (opcional)</span><input class="input" type="number" step="0.1" name="bfManual" placeholder="Báscula / plicómetro"></label>
+          ${FIELDS.map(([k, n, u]) => `<label class="field sm"><span>${n} (${u})</span><input class="input" type="text" inputmode="decimal" name="${k}" placeholder="${last[k] ?? ''}" ${k === 'weight' ? 'required' : ''}></label>`).join('')}
+          <label class="field sm"><span>% grasa (opcional)</span><input class="input" type="text" inputmode="decimal" name="bfManual" placeholder="Báscula / plicómetro"></label>
         </div>
         <input class="input" name="notes" placeholder="Nota (ej: en ayunas, después de vacaciones…)">
         <p class="muted xs">Si no ingresás % de grasa, se calcula automáticamente con tus medidas.</p>

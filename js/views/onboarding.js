@@ -41,15 +41,15 @@ export function render() {
 
   if (step === 1) body = `
     <div class="grid two">
-      ${field('Altura (cm)', 'height', draft.height, 'type="number" inputmode="decimal" min="120" max="230" step="0.1" required placeholder="175"')}
-      ${field('Peso (kg)', 'weight', draft.weight, 'type="number" inputmode="decimal" min="30" max="300" step="0.1" required placeholder="75"')}
+      ${field('Altura (cm)', 'height', draft.height, 'type="text" inputmode="decimal" required placeholder="175"')}
+      ${field('Peso (kg)', 'weight', draft.weight, 'type="text" inputmode="decimal" required placeholder="75"')}
     </div>
     <details class="card soft" ${draft.neck ? 'open' : ''}>
       <summary><b>Medidas opcionales</b> <span class="muted small">— mejoran mucho la precisión del % de grasa</span></summary>
       <div class="grid ${draft.sex === 'f' ? 'three' : 'two'} mt">
-        ${field('Cuello (cm)', 'neck', draft.neck, 'type="number" inputmode="decimal" step="0.1" placeholder="38"', 'Debajo de la nuez')}
-        ${field('Cintura (cm)', 'waist', draft.waist, 'type="number" inputmode="decimal" step="0.1" placeholder="85"', draft.sex === 'f' ? 'Parte más estrecha' : 'A la altura del ombligo')}
-        ${draft.sex === 'f' ? field('Cadera (cm)', 'hip', draft.hip, 'type="number" inputmode="decimal" step="0.1" placeholder="95"', 'Parte más ancha') : ''}
+        ${field('Cuello (cm)', 'neck', draft.neck, 'type="text" inputmode="decimal" placeholder="38"', 'Debajo de la nuez')}
+        ${field('Cintura (cm)', 'waist', draft.waist, 'type="text" inputmode="decimal" placeholder="85"', draft.sex === 'f' ? 'Parte más estrecha' : 'A la altura del ombligo')}
+        ${draft.sex === 'f' ? field('Cadera (cm)', 'hip', draft.hip, 'type="text" inputmode="decimal" placeholder="95"', 'Parte más ancha') : ''}
       </div>
       <p class="muted small">Medí con cinta métrica, relajado, sin apretar, por la mañana.</p>
     </details>`;
