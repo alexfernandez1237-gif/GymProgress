@@ -230,17 +230,41 @@ export function workoutsThisWeek() {
 // ---------- Cuerpo ----------
 export const sortedBodyLogs = () => [...S.bodyLogs].sort((a, b) => a.date - b.date);
 
-export function addBodyLog(data) {
+// Claves de medidas corporales que se arrastran al perfil y se usan en el cálculo de grasa
+export const MEASURE_KEYS = ['weight', 'neck', 'waist', 'hip', 'chest', 'arm', 'thigh', 'calf',
+  'sf_chest', 'sf_midax', 'sf_tri', 'sf_bic', 'sf_sub', 'sf_abd', 'sf_supra', 'sf_thigh'];
+
+// Medidas vigentes: las del perfil, actualizadas con el último valor registrado de cada una
+export function currentMeasures(upTo = Infinity) {
   const p = S.profile || {};
+  const m = { sex: p.sex, age: p.age, height: p.height };
+  for (const k of MEASURE_KEYS) if (p[k] != null) m[k] = p[k];
+  for (const l of sortedBodyLogs()) {
+    if (l.date > upTo) break;
+    for (const k of MEASURE_KEYS) if (+l[k] > 0) m[k] = +l[k];
+  }
+  return m;
+}
+
+export function addBodyLog(data) {
   const entry = { id: uid(), date: data.date || Date.now(), ...data };
-  const m = { sex: p.sex, age: p.age, height: p.height, weight: entry.weight || p.weight, neck: entry.neck || p.neck, waist: entry.waist || p.waist, hip: entry.hip || p.hip };
-  const bf = entry.bfManual ? +entry.bfManual : bodyFat(m)?.v;
-  if (bf != null) entry.bf = bf;
+  // Los pliegues no se arrastran de registros viejos (cambian rápido): solo cuentan los de este registro
+  const m = { ...currentMeasures(entry.date) };
+  for (const k of MEASURE_KEYS) if (k.startsWith('sf_')) delete m[k];
+  for (const k of MEASURE_KEYS) if (+entry[k] > 0) m[k] = +entry[k];
+  if (entry.bfManual) { m.bfManual = +entry.bfManual; m.bfSource = entry.bfSource; }
+  const r = bodyFat(m);
+  if (r) { entry.bf = r.v; entry.bfMargin = r.margin; entry.bfMethod = r.method; }
   S.bodyLogs.push(entry);
   // El último registro actualiza el perfil
   const latest = sortedBodyLogs().at(-1);
   if (S.profile && latest.id === entry.id) {
-    for (const k of ['weight', 'neck', 'waist', 'hip']) if (entry[k]) S.profile[k] = +entry[k];
+    for (const k of MEASURE_KEYS) {
+      if (+entry[k] > 0) S.profile[k] = +entry[k];
+      else if (k.startsWith('sf_')) delete S.profile[k];
+    }
+    if (entry.bfManual) { S.profile.bfManual = +entry.bfManual; S.profile.bfSource = entry.bfSource; }
+    else { delete S.profile.bfManual; delete S.profile.bfSource; }
   }
   save();
   return entry;

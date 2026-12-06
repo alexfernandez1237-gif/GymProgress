@@ -121,12 +121,12 @@ export function analysisHTML(p, { compact = false } = {}) {
         <div>
           <div class="eyebrow">Grasa corporal estimada</div>
           <div class="huge" style="color:${a.bfCat?.c || 'inherit'}">${a.bf != null ? num(a.bf) + '%' : '—'}</div>
-          <div class="muted small">${a.bfCat ? `<b style="color:${a.bfCat.c}">${a.bfCat.n}</b> · ` : ''}${a.bfMethod || 'Ingresa edad, peso y altura'}</div>
+          <div class="muted small">${a.bfCat ? `<b style="color:${a.bfCat.c}">${a.bfCat.n}</b> · ` : ''}${a.bfMethod ? `${a.bfMethod}${a.bfMargin ? ` · margen ±${num(a.bfMargin)}%` : ''}` : 'Ingresa edad, peso y altura'}</div>
         </div>
         <div class="goal-pill">${icon('target')}<div><div class="eyebrow">${p.goal === 'auto' || !p.goal ? 'Objetivo recomendado' : 'Tu objetivo'}</div><b>${g.n}</b></div></div>
       </div>
       ${a.bf != null ? bfScale(a.bf, p.sex) : ''}
-      ${a.bfMethod?.startsWith('Deurenberg') && !compact ? `<p class="tip">Para una estimación más precisa, agrega tus medidas de cuello y cintura${p.sex === 'f' ? ' y cadera' : ''} (método de la Marina).</p>` : ''}
+      ${a.bfDetail && !compact ? precisionTip(a.bfDetail, p) : ''}
     </div>
     <div class="grid stats4">
       ${stat('IMC', a.bmi ?? '—', a.bmiCat ? `<span style="color:${a.bmiCat.c}">${a.bmiCat.n}</span>` : '')}
@@ -147,6 +147,37 @@ export function analysisHTML(p, { compact = false } = {}) {
       ${!compact ? `<ul class="tips">${goalAdvice(a.goal, a, p).map(t => `<li>${t}</li>`).join('')}</ul>` : ''}
     </div>` : ''}
   `;
+}
+
+const LEVEL_TXT = {
+  lab: ['Precisión de laboratorio', 'var(--ok)', 4],
+  skinfold: ['Precisión alta (pliegues cutáneos)', 'var(--ok)', 3],
+  tape: ['Precisión media (cinta métrica)', 'var(--warn)', 2],
+  bmi: ['Precisión baja (solo peso y altura)', 'var(--bad)', 1],
+};
+
+function precisionTip(d, p) {
+  const [t, c, lv] = LEVEL_TXT[d.level];
+  const next = d.level === 'bmi' ? `Medí cuello y cintura${p.sex === 'f' ? ' y cadera' : ''} con una cinta métrica para pasar a precisión media.`
+    : d.level === 'tape' ? 'Con un plicómetro (cuesta muy poco) y 3 o 7 pliegues pasás a precisión alta.'
+    : d.level === 'skinfold' && !d.methods.find(m => m.key === 'jp7')?.v ? 'Completá los 7 pliegues para usar Jackson-Pollock 7, el más completo.'
+    : d.level === 'skinfold' ? 'Para el valor de referencia, hacete un DEXA y cargalo como medición directa.' : '';
+  return `<div class="prec"><div class="prec-bars">${[1, 2, 3, 4].map(i => `<i style="background:${i <= lv ? c : 'var(--surface-3)'}"></i>`).join('')}</div>
+    <div><b style="color:${c}">${t}</b>${next ? `<div class="muted small">${next}</div>` : ''}</div></div>`;
+}
+
+// Detalle de todos los métodos de grasa corporal
+export function bfBreakdownHTML(p) {
+  const a = analyze(p);
+  const d = a.bfDetail;
+  if (!d) return '';
+  const rows = d.methods.map(m => `<div class="bfm ${m.v == null ? 'off' : ''}">
+      <div class="grow"><b>${esc(m.n)}</b><div class="muted xs">${esc(m.desc)}${m.v == null && m.needs.length ? ` · <span class="warn-t">Falta: ${esc(m.needs.join(', '))}</span>` : ''}</div></div>
+      <div class="bfm-v">${m.v != null ? `<b>${num(m.v)}%</b><small class="muted">±${num(m.see)}</small>` : '<span class="muted">—</span>'}</div>
+    </div>`).join('');
+  return `<div class="card"><div class="row between wrap gap"><h3>Detalle por método</h3><span class="chip soft">${d.n} de ${d.methods.length} métodos</span></div>
+    <p class="muted small">El resultado final (${num(d.v)}% ±${num(d.margin)}) combina todos los métodos disponibles, dando más peso a los más precisos. Cuantas más medidas cargues, más exacto.</p>
+    ${rows}</div>`;
 }
 
 export function planCard(plan, { why = [], rank = 0, active = false } = {}) {

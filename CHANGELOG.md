@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.3.0] — 2026-12-06
+
+### Agregado
+- Cálculo de grasa corporal con **todos los métodos disponibles** y resultado combinado con **margen de error**:
+  - Pliegues cutáneos (plicómetro): Jackson-Pollock 7 y 3 pliegues, Durnin-Womersley 4 pliegues (ecuación de Siri).
+  - Perímetros: Marina de EE.UU., RFM (masa grasa relativa) e YMCA.
+  - Deurenberg (IMC + edad).
+  - Medición directa: DEXA, Bod Pod, pesaje hidrostático (se toman como referencia), bioimpedancia o báscula.
+- Detalle por método con el resultado de cada uno y qué medida falta para habilitar los demás.
+- Indicador de nivel de precisión y sugerencia de cómo mejorarlo.
+- Formulario de registro con 7 perímetros, 8 pliegues y ayuda de cómo medir cada uno.
+
 ## [1.2.1] — 2026-11-30
 
 ### Corregido

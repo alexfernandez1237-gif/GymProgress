@@ -704,3 +704,18 @@ a.ex-row:hover { background: var(--surface-2); }
 @media (prefers-reduced-motion: reduce) { .ex-photo img.b { animation: exflip var(--dur) infinite !important; } }
 
 .det-tabs button { white-space: nowrap; font-size: .92rem; padding: 12px 4px; }
+
+/* Grasa corporal: precisión y métodos */
+.prec { display: flex; gap: 12px; align-items: center; margin-top: 14px; padding: 10px 12px; background: var(--surface-2); border-radius: 12px; }
+.prec-bars { display: flex; gap: 3px; align-items: flex-end; }
+.prec-bars i { width: 6px; border-radius: 2px; }
+.prec-bars i:nth-child(1) { height: 8px; } .prec-bars i:nth-child(2) { height: 12px; } .prec-bars i:nth-child(3) { height: 16px; } .prec-bars i:nth-child(4) { height: 20px; }
+.bfm { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.bfm:last-child { border-bottom: 0; }
+.bfm.off b { color: var(--muted); }
+.bfm-v { display: flex; flex-direction: column; align-items: flex-end; min-width: 64px; }
+.bfm-v b { font-size: 1.05rem; }
+.warn-t { color: var(--warn); }
+.msec { border-top: 1px solid var(--border); padding: 12px 0 4px; }
+.msec summary { cursor: pointer; }
+.how { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface-2); color: var(--muted); font-size: .7rem; font-weight: 700; padding: 0; margin-left: 2px; vertical-align: 1px; }

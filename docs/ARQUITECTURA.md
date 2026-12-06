@@ -68,6 +68,13 @@ Tipos de ejercicio `kind`: `w` peso+reps, `bw` peso corporal, `t` tiempo (s), `c
   - Hombres: `495 / (1.0324 − 0.19077·log10(cintura − cuello) + 0.15456·log10(altura)) − 450`
   - Mujeres: `495 / (1.29579 − 0.35004·log10(cintura + cadera − cuello) + 0.22100·log10(altura)) − 450`
 - **% grasa — Deurenberg** (sin medidas): `1.20·IMC + 0.23·edad − 10.8·(hombre?1:0) − 5.4`.
+- **Pliegues cutáneos** (mm) → densidad corporal → % grasa con **Siri** (`495/D − 450`):
+  - Jackson-Pollock 7 (pectoral, axilar media, tríceps, subescapular, abdominal, suprailíaco, muslo).
+  - Jackson-Pollock 3 (hombres: pectoral, abdominal, muslo · mujeres: tríceps, suprailíaco, muslo).
+  - Durnin-Womersley 4 (bíceps, tríceps, subescapular, suprailíaco), constantes por sexo y edad.
+- **RFM** (Woolcott 2018): hombres `64 − 20·altura/cintura`, mujeres `76 − 20·altura/cintura`.
+- **YMCA**: `(−98,42 [h] / −76,76 [m] + 4,15·cintura_pulg − 0,082·peso_lb) / peso_lb · 100`.
+- **Resultado combinado**: promedio ponderado por la precisión de cada método (DEXA/Bod Pod/hidrostático pasan a ser el valor de referencia); margen = error típico del mejor método, ajustado por la dispersión entre métodos.
 - **Categorías** (ACE): hombres esencial <6, atlético <14, fitness <18, promedio <25, elevado ≥25; mujeres <14, <21, <25, <32, ≥32.
 - **BMR — Mifflin-St Jeor:** `10·peso + 6.25·altura − 5·edad + (hombre ? 5 : −161)`.
 - **TDEE** = BMR × factor de actividad (1.2 – 1.9).
